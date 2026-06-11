@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Agrochem Research — Measured intervention in living systems</title>
+<meta name="description" content="Advanced Agrochem Research. Applied electrochemistry and field instrumentation for managed living systems. Established 1977.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #066738;
+    --green-dark: #04522c;
+    --green-deep: #033b20;
+    --gold: #f2be18;
+    --paper: #f7f5ec;
+    --paper-dark: #ebe7d8;
+    --ink: #0c2a1a;
+    --ink-mid: #2e5440;
+    --ink-soft: #5a7766;
+    --hazard: #c8410f;
+    --white: #ffffff;
+    --rule: rgba(6, 103, 56, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--green-deep); }
+
+  /* ─── TOP BAR ─── */
+  header {
+    background: var(--green-deep);
+    padding: 0.7rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .top-name {
+    font-family: 'Archivo', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .top-name .g { color: var(--gold); }
+
+  .header-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--green);
+    color: var(--white);
+    padding: 5rem 2rem 4.5rem;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .logo-lockup {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .hero-lede {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-weight: 300;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .hero-lede strong { font-weight: 500; color: var(--white); }
+
+  /* ─── STATUS STRIP (signature) ─── */
+  .status-strip {
+    background: var(--green-deep);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 4px solid var(--gold);
+    padding: 0.65rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .status-label {
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  #status-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ─── SECTIONS ─── */
+  section {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 4.5rem 2rem 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .section-head h2 {
+    font-family: 'Archivo', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .section-head::after {
+    content: "";
+    flex: 1;
+    border-bottom: 2px solid var(--rule);
+    transform: translateY(-6px);
+  }
+
+  /* Activities grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .cell {
+    background: var(--paper);
+    padding: 1.6rem 1.5rem 1.8rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.25s ease;
+  }
+
+  .cell:hover { border-top-color: var(--gold); }
+
+  .cell h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.55rem;
+  }
+
+  .cell p {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+  }
+
+  .cell .ref {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .cell .ref .restricted { color: var(--hazard); }
+
+  .grid-note {
+    background: var(--green-deep);
+    border: 1px solid var(--rule);
+    border-top: none;
+    padding: 0.7rem 1.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--gold);
+  }
+
+  /* Notices */
+  .notice {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .notice:first-of-type { border-top: 1px solid var(--rule); }
+
+  .notice time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    padding-top: 2px;
+  }
+
+  .notice p { font-size: 14px; font-weight: 300; }
+  .notice p strong { font-weight: 500; }
+
+  /* Contact */
+  .contact-block {
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--gold);
+    background: var(--paper-dark);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .contact-block h4 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-block p { font-size: 14px; font-weight: 300; }
+  .contact-block a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .contact-block a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    margin-top: 5rem;
+    background: var(--green-deep);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 3rem 2rem 2.5rem;
+    border-top: 4px solid var(--gold);
+  }
+
+  .footer-inner { max-width: 920px; margin: 0 auto; }
+
+  .footer-brand {
+    font-family: 'Archivo', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-brand .g { color: var(--gold); }
+
+  .footer-tag { font-size: 12.5px; font-weight: 300; max-width: 50ch; }
+
+  .footer-legal {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 11.5px;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 72ch;
+  }
+
+  .footer-reg {
+    margin-top: 1.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.38);
+    line-height: 2;
+  }
+
+  /* ─── MOTION ─── */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow, .logo-lockup, .hero-lede {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: rise 0.7s ease forwards;
+    }
+    .logo-lockup { animation-delay: 0.12s; }
+    .hero-lede { animation-delay: 0.24s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .status-dot { animation: breathe 4s ease-in-out infinite; }
+    @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  }
+
+  @media (max-width: 560px) {
+    .hero { padding: 3.5rem 1.4rem 3rem; }
+    section { padding: 3.2rem 1.4rem 0; }
+    header, .status-strip { padding-left: 1.4rem; padding-right: 1.4rem; }
+    .notice { grid-template-columns: 1fr; gap: 0.2rem; }
+    .header-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="top-name">Advanced <span class="g">Agrochem</span> Research</span>
+  <span class="header-meta">Copenhagen · Est. 1977 · 31 territories</span>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Public Information Center</p>
+      <svg class="logo-lockup" role="img" aria-label="Advanced Agrochem Research" viewBox="0 0 1300 575" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g>
+        <g transform="matrix(0.83104,0,0,0.83104,-2124.6,-4172.06)">
+            <g transform="matrix(3.35461,-1.22125e-15,1.55431e-15,3.35461,2664.89,4561.41)">
+                <path d="M20.953,150.108L20.954,150.107C25.418,153.348 28.335,158.688 28.335,164.728C28.335,170.77 25.418,176.11 20.954,179.352L20.953,179.351C16.488,176.109 13.572,170.77 13.572,164.728C13.572,158.688 16.488,153.348 20.953,150.108Z" style="fill:rgb(242,190,24);"/>
+            </g>
+            <g transform="matrix(3.35461,-1.22125e-15,1.55431e-15,3.35461,2664.89,5494.75)">
+                <path d="M25.943,6.09C23.217,8.887 21.556,12.359 20.954,15.98C20.351,12.359 18.689,8.887 15.965,6.09C11.689,1.705 5.793,0 0.259,0.975C-0.69,6.653 0.971,12.702 5.246,17.088C8.94,20.878 13.844,22.656 18.681,22.444L18.681,51.233L23.226,51.233L23.226,22.444C28.063,22.656 32.967,20.877 36.661,17.088C40.935,12.702 42.597,6.653 41.648,0.975C36.114,0 30.217,1.705 25.943,6.09Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(2.40223,-2.34151,-2.34151,-2.40223,2817.12,5632.35)">
+                <path d="M10.471,45.738C16.33,51.748 18.147,56.857 18.147,60.759C18.147,66.885 15.114,72.221 10.471,75.386C5.828,71.982 2.796,66.491 2.796,60.366C2.796,54.242 5.828,48.906 10.471,45.738Z" style="fill:rgb(242,190,24);"/>
+            </g>
+            <g transform="matrix(2.40223,-2.34151,-2.34151,-2.40223,2866.28,5612.35)">
+                <path d="M10.47,66.732C16.329,72.743 18.146,77.852 18.146,81.753C18.146,87.879 15.114,93.215 10.47,96.38C5.828,92.977 2.795,87.485 2.795,81.361C2.795,75.237 5.827,69.9 10.47,66.732Z" style="fill:rgb(242,190,24);"/>
+            </g>
+            <g transform="matrix(2.4022,-2.34154,-2.34154,-2.4022,2917.24,5591.63)">
+                <path d="M10.47,88.494C16.329,94.504 18.146,99.614 18.147,103.515C18.146,109.641 15.114,114.977 10.47,118.142C5.828,114.739 2.795,109.247 2.795,103.123C2.795,96.999 5.827,91.662 10.47,88.494Z" style="fill:rgb(242,190,24);"/>
+            </g>
+            <g transform="matrix(2.40221,-2.34153,-2.34153,-2.40221,2966.4,5571.63)">
+                <path d="M10.471,109.489C16.33,115.499 18.147,120.609 18.147,124.509C18.147,130.636 15.115,135.972 10.471,139.137C5.828,135.733 2.796,130.242 2.795,124.117C2.796,117.994 5.828,112.657 10.471,109.489Z" style="fill:rgb(242,190,24);"/>
+            </g>
+            <g transform="matrix(2.40221,-2.34154,-2.34154,-2.40221,3016.16,5551.39)">
+                <path d="M10.47,130.739C16.329,136.749 18.146,141.858 18.146,145.759C18.146,151.886 15.114,157.222 10.47,160.387C5.828,156.983 2.795,151.492 2.795,145.367C2.795,139.244 5.827,133.907 10.47,130.739Z" style="fill:rgb(242,190,24);"/>
+            </g>
+        </g>
+        <g transform="matrix(0.83104,0,0,0.83104,-2124.6,-4172.06)">
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.6)">
+                <path d="M118.653,95.801L111.397,95.801L108.774,90.964L93.682,90.964L91.058,95.801L83.802,95.801L97.497,70.591L104.992,70.591L118.653,95.801ZM101.245,77.03L96.475,85.785L105.98,85.785L101.245,77.03Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.85)">
+                <path d="M148.837,95.733L144.374,95.733L143.693,93.349C142.285,94.325 140.684,95.08 138.89,95.614C137.095,96.148 135.165,96.415 133.098,96.415C130.055,96.415 127.289,95.836 124.802,94.677C122.316,93.519 120.357,91.929 118.926,89.908C117.495,87.886 116.78,85.638 116.78,83.162C116.78,80.641 117.501,78.37 118.943,76.349C120.385,74.327 122.355,72.749 124.854,71.613C127.352,70.478 130.1,69.91 133.098,69.91C135.619,69.91 137.964,70.29 140.133,71.051C142.302,71.812 144.136,72.936 145.635,74.424C147.134,75.912 148.133,77.723 148.633,79.858L141.24,79.858C140.672,78.359 139.622,77.257 138.089,76.553C136.556,75.849 134.904,75.497 133.132,75.497C131.52,75.497 130.049,75.809 128.72,76.434C127.392,77.059 126.347,77.95 125.586,79.108C124.825,80.267 124.445,81.618 124.445,83.162C124.445,84.752 124.837,86.126 125.62,87.285C126.404,88.443 127.46,89.323 128.788,89.925C130.117,90.527 131.565,90.828 133.132,90.828C134.745,90.828 136.255,90.498 137.663,89.84C139.071,89.181 140.161,88.204 140.934,86.91L133.302,86.91L133.302,82.754L148.769,82.754L148.769,85.547L148.837,95.733Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.34)">
+                <path d="M172.344,95.836L165.36,87.693L158.24,87.693L158.24,95.836L151.427,95.836L151.427,70.625L169.857,70.625C171.969,70.625 173.837,70.977 175.461,71.681C177.085,72.385 178.346,73.368 179.243,74.628C180.14,75.889 180.589,77.348 180.589,79.006L180.589,79.142C180.589,81.3 179.958,83.083 178.698,84.491C177.437,85.899 175.694,86.842 173.468,87.318L180.793,95.836L172.344,95.836ZM173.741,79.21C173.741,78.12 173.525,77.325 173.094,76.826C172.662,76.326 172.106,76.019 171.424,75.906C170.743,75.792 169.778,75.735 168.529,75.735C167.983,75.735 167.518,75.747 167.132,75.769C165.269,75.815 162.305,75.838 158.24,75.838L158.24,82.481L168.529,82.481C169.778,82.481 170.743,82.43 171.424,82.328C172.106,82.225 172.662,81.936 173.094,81.459C173.525,80.982 173.741,80.232 173.741,79.21Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5078.11)">
+                <path d="M198.645,69.91C201.688,69.91 204.425,70.483 206.855,71.63C209.285,72.777 211.193,74.356 212.578,76.366C213.964,78.376 214.656,80.641 214.656,83.162C214.656,85.661 213.964,87.909 212.578,89.908C211.193,91.906 209.285,93.479 206.855,94.626C204.425,95.773 201.688,96.347 198.645,96.347C195.715,96.347 193.018,95.773 190.553,94.626C188.089,93.479 186.13,91.901 184.677,89.891C183.223,87.881 182.496,85.638 182.496,83.162C182.496,80.664 183.217,78.404 184.66,76.383C186.102,74.361 188.061,72.777 190.536,71.63C193.012,70.483 195.715,69.91 198.645,69.91ZM198.645,90.794C200.121,90.794 201.518,90.493 202.835,89.891C204.152,89.289 205.22,88.414 206.037,87.267C206.855,86.121 207.264,84.752 207.264,83.162C207.264,81.595 206.855,80.227 206.037,79.057C205.22,77.887 204.152,76.996 202.835,76.383C201.518,75.77 200.121,75.463 198.645,75.463C197.123,75.463 195.698,75.764 194.369,76.366C193.04,76.968 191.979,77.848 191.184,79.006C190.389,80.164 189.991,81.527 189.991,83.094C189.991,84.684 190.394,86.064 191.201,87.233C192.007,88.403 193.074,89.289 194.403,89.891C195.732,90.493 197.146,90.794 198.645,90.794Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.73)">
+                <path d="M216.462,83.196C216.462,80.675 217.183,78.404 218.625,76.383C220.068,74.361 222.032,72.777 224.519,71.63C227.006,70.483 229.771,69.91 232.815,69.91C235.449,69.91 237.851,70.336 240.02,71.187C242.189,72.039 243.994,73.254 245.437,74.833C246.879,76.411 247.884,78.268 248.452,80.403L241.093,80.437C240.707,79.392 240.06,78.495 239.151,77.746C238.243,76.996 237.221,76.428 236.085,76.042C234.949,75.656 233.871,75.463 232.849,75.463C231.372,75.463 229.936,75.77 228.539,76.383C227.142,76.996 226.001,77.887 225.115,79.057C224.229,80.227 223.787,81.607 223.787,83.196C223.787,84.809 224.207,86.189 225.047,87.336C225.887,88.483 227,89.357 228.386,89.959C229.771,90.561 231.259,90.862 232.849,90.862C234.529,90.862 236.125,90.441 237.635,89.601C239.145,88.761 240.275,87.568 241.025,86.024L248.452,86.024C247.838,88.182 246.805,90.038 245.352,91.594C243.898,93.15 242.104,94.348 239.969,95.188C237.834,96.029 235.449,96.449 232.815,96.449C229.794,96.449 227.034,95.87 224.536,94.711C222.038,93.553 218.625,89.942 218.625,89.942C218.625,89.942 216.462,85.672 216.462,83.196Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.6)">
+                <path d="M258.093,79.755L273.083,79.755L273.083,70.591L280.169,70.591L280.169,95.801L273.083,95.801L273.083,85.513L258.093,85.513L258.093,95.801L251.041,95.801L251.041,70.591L258.093,70.591L258.093,79.755Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.6)">
+                <path d="M306.946,85.513L290.457,85.513L290.457,90.555L309.808,90.419L309.808,95.801L283.405,95.801L283.405,70.591L309.808,70.591L309.842,75.94L290.457,75.94L290.457,80.232L306.946,80.232L306.946,85.513Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+            <g transform="matrix(3.76298,0,-9.99201e-16,3.76298,2639.42,5077.6)">
+                <path d="M347.18,70.591L347.18,95.801L340.094,95.801L340.094,82.242L333.485,95.801L326.74,95.801L319.619,81.97L319.619,95.801L312.567,95.801L312.567,70.591L320.846,70.591L330.078,88.988L339.038,70.591L347.18,70.591Z" style="fill:rgb(242,190,24);fill-rule:nonzero;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(2.78781,-1.0149e-15,1.2917e-15,2.78781,90.028,-40.7807)">
+        <path d="M30.032,150.346C30.032,149.963 30.184,149.595 30.456,149.323C30.727,149.052 31.095,148.9 31.479,148.9L43.811,148.9C43.248,147.288 42.586,145.951 41.823,144.809L26.614,144.809C26.254,144.809 25.908,144.666 25.654,144.411C25.399,144.156 25.256,143.811 25.256,143.451L25.256,143.45C25.256,142.7 25.864,142.092 26.614,142.092L39.457,142.092C37.348,140.209 34.726,138.919 31.558,137.361C29.604,136.4 27.495,135.363 25.256,134.068L25.256,127.259C27.941,125.466 30.76,123.202 33.72,120.118C33.72,120.118 28.775,120.073 26.444,120.051C25.786,120.045 25.256,119.51 25.256,118.852L25.256,118.852C25.256,118.536 25.382,118.232 25.607,118.01C25.832,117.787 26.136,117.663 26.453,117.666C29.229,117.691 35.874,117.752 35.874,117.752C36.008,117.597 36.142,117.441 36.276,117.283C37.475,115.873 38.456,114.286 39.21,112.578L26.619,112.578C26.258,112.578 25.911,112.435 25.655,112.179C25.4,111.923 25.256,111.577 25.256,111.215L25.256,111.214C25.256,110.462 25.866,109.851 26.619,109.851L40.19,109.851C40.62,108.333 40.887,106.749 40.983,105.13C40.983,105.13 30.425,105.034 26.61,104.999C25.86,104.992 25.256,104.383 25.256,103.633L25.256,103.632C25.256,103.246 25.41,102.875 25.685,102.604C25.959,102.332 26.331,102.181 26.717,102.184C30.617,102.22 40.981,102.314 40.981,102.314C40.9,100.984 40.705,99.643 40.394,98.308C40.316,97.973 40.231,97.64 40.14,97.309L26.619,97.309C26.258,97.309 25.911,97.166 25.655,96.91C25.4,96.654 25.256,96.307 25.256,95.946L25.256,95.945C25.256,95.192 25.866,94.582 26.619,94.582L39.214,94.582C38.504,92.828 37.596,91.154 36.502,89.575L26.52,89.575C26.185,89.575 25.863,89.442 25.626,89.205C25.389,88.968 25.256,88.646 25.256,88.311C25.256,87.975 25.389,87.654 25.626,87.417C25.863,87.18 26.185,87.047 26.52,87.047L34.521,87.047C32.055,84.246 28.94,81.812 25.256,79.834L25.256,73.379C25.513,73.262 25.772,73.147 26.033,73.034C31.683,70.583 35.661,67.836 38.461,65.189L26.614,65.189C26.254,65.189 25.908,65.046 25.654,64.792C25.399,64.537 25.256,64.191 25.256,63.831C25.256,63.081 25.864,62.473 26.614,62.473L40.982,62.473C42.167,61.003 43.013,59.613 43.616,58.382L33.229,58.382C32.429,58.382 31.782,57.734 31.782,56.935C31.782,56.551 31.934,56.183 32.205,55.912C32.477,55.641 32.845,55.488 33.229,55.488L44.731,55.488C45.075,54.247 45.114,53.459 45.118,53.341C45.169,51.777 46.454,50.524 48.012,50.524C48.033,50.524 48.053,50.524 48.072,50.525C49.659,50.557 50.923,51.842 50.909,53.427C50.904,54.015 50.554,67.278 31.533,76.85C39.08,81.879 44.135,88.841 46.035,96.996C48.067,105.714 46.069,114.698 40.692,121.028C37.224,125.111 33.887,128.128 30.737,130.473C31.891,131.075 33.017,131.628 34.116,132.169C41.816,135.955 48.466,139.226 50.869,153.398C51.136,154.973 50.074,156.467 48.497,156.734C48.333,156.762 48.171,156.775 48.01,156.775C46.623,156.775 45.397,155.776 45.158,154.364C45.003,153.449 44.831,152.594 44.643,151.793L31.479,151.793C30.68,151.793 30.032,151.146 30.032,150.347L30.032,150.346Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(3.12719,0,-8.30376e-16,3.12719,68.8605,-226.445)">
+        <path d="M368.61,127.018C368.61,138.604 359.203,148.011 347.617,148.011L83.365,148.011C71.779,148.011 62.372,138.604 62.372,127.018C62.372,115.431 71.779,106.024 83.365,106.024L347.617,106.024C359.203,106.024 368.61,115.431 368.61,127.018ZM170.671,140.065L189.521,113.935L180.694,113.935L167.44,131.802L161.661,113.935L152.198,113.935L160.784,140.065L170.671,140.065ZM217.451,113.935L212.372,140.065L221.094,140.065L224.203,124.069L237.054,140.065L245.741,140.065L250.82,113.935L242.133,113.935L239.024,129.931L226.173,113.935L217.451,113.935ZM211.596,140.065L202.515,113.935L193.582,113.935L174.343,140.065L183.136,140.065L186.444,135.58L201.239,135.58L202.803,140.065L211.596,140.065ZM196.515,121.915L199.207,129.684L190.768,129.684L196.515,121.915ZM347.177,127.035C347.666,124.517 347.45,122.269 346.528,120.291C345.606,118.314 344.048,116.76 341.856,115.63C339.662,114.5 336.976,113.935 333.798,113.935L319.851,113.935L314.772,140.065L321.728,140.065L321.721,140.1L328.748,140.1L328.755,140.065C331.933,140.065 334.832,139.5 337.452,138.37C340.073,137.24 342.229,135.686 343.92,133.709C345.611,131.732 346.696,129.507 347.177,127.035ZM330.29,133.073L324.852,133.073L327.206,120.962L332.644,120.962C333.892,120.962 335.012,121.227 336.004,121.757C336.995,122.286 337.73,123.016 338.208,123.946C338.686,124.876 338.816,125.905 338.597,127.035C338.203,129.06 337.232,130.572 335.685,131.573C334.136,132.573 332.338,133.073 330.29,133.073ZM311.381,129.896L312.583,123.716L296.269,123.716L296.941,120.256L316.256,120.256L317.45,113.935L289.449,113.935L284.37,140.065L312.371,140.065L313.6,133.744L294.292,133.886L295.067,129.896L311.381,129.896ZM250.498,127.035C249.999,129.601 250.323,131.932 251.469,134.027C252.615,136.122 254.408,137.77 256.847,138.97C259.285,140.171 262.117,140.771 265.342,140.771C268.261,140.771 270.975,140.312 273.483,139.394C275.993,138.476 278.164,137.175 279.998,135.492C281.831,133.809 283.224,131.849 284.176,129.613L275.102,129.613C274.163,131.049 272.93,132.155 271.402,132.932C269.874,133.709 268.298,134.097 266.674,134.097C265.215,134.097 263.898,133.821 262.722,133.268C261.547,132.714 260.663,131.902 260.071,130.831C259.478,129.76 259.324,128.495 259.608,127.035C259.891,125.576 260.543,124.311 261.563,123.24C262.583,122.169 263.803,121.35 265.218,120.786C266.635,120.221 268.037,119.938 269.426,119.938C270.415,119.938 271.393,120.115 272.36,120.468C273.327,120.821 274.161,121.345 274.862,122.039C275.563,122.733 275.998,123.551 276.168,124.493L285.208,124.493C285.152,122.233 284.535,120.262 283.355,118.579C282.176,116.896 280.499,115.589 278.326,114.659C276.153,113.729 273.607,113.264 270.688,113.264C267.439,113.264 264.364,113.859 261.461,115.048C258.559,116.236 256.133,117.878 254.183,119.973C252.234,122.068 251.006,124.422 250.498,127.035ZM118.518,140.065L109.438,113.935L100.504,113.935L81.266,140.065L90.058,140.065L93.366,135.58L108.161,135.58L109.726,140.065L118.518,140.065ZM103.438,121.915L106.13,129.684L97.69,129.684L103.438,121.915ZM151.7,127.035C152.189,124.517 151.973,122.269 151.051,120.291C150.129,118.314 148.571,116.76 146.379,115.63C144.185,114.5 141.499,113.935 138.321,113.935L124.374,113.935L119.295,140.065L126.251,140.065L126.244,140.1L133.271,140.1L133.278,140.065C136.456,140.065 139.355,139.5 141.975,138.37C144.596,137.24 146.752,135.686 148.443,133.709C150.134,131.732 151.219,129.507 151.7,127.035ZM134.813,133.073L129.375,133.073L131.729,120.962L137.167,120.962C138.415,120.962 139.535,121.227 140.527,121.757C141.518,122.286 142.253,123.016 142.731,123.946C143.209,124.876 143.339,125.905 143.12,127.035C142.726,129.06 141.755,130.572 140.208,131.573C138.659,132.573 136.861,133.073 134.813,133.073Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(0.83104,0,0,0.83104,-2124.6,-4172.06)">
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.35)">
+            <path d="M111.347,59.623L104.402,51.526L97.322,51.526L97.322,59.623L90.546,59.623L90.546,34.553L108.874,34.553C110.975,34.553 112.833,34.903 114.447,35.603C116.062,36.303 117.316,37.28 118.208,38.534C119.1,39.787 119.546,41.238 119.546,42.887L119.546,43.023C119.546,45.168 118.919,46.941 117.666,48.342C116.412,49.742 114.679,50.679 112.465,51.154L119.749,59.623L111.347,59.623ZM112.737,43.091C112.737,42.006 112.522,41.216 112.093,40.719C111.664,40.222 111.11,39.917 110.433,39.804C109.755,39.691 108.795,39.635 107.553,39.635C107.011,39.635 106.548,39.646 106.164,39.669C104.312,39.714 101.365,39.737 97.322,39.737L97.322,46.343L107.553,46.343C108.795,46.343 109.755,46.292 110.433,46.19C111.11,46.089 111.664,45.801 112.093,45.327C112.522,44.852 112.737,44.107 112.737,43.091Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.6)">
+            <path d="M145.633,49.358L129.236,49.358L129.236,54.372L148.479,54.237L148.479,59.589L122.223,59.589L122.223,34.519L148.479,34.519L148.513,39.838L129.236,39.838L129.236,44.107L145.633,44.107L145.633,49.358Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.73)">
+            <path d="M168.467,44.818C170.839,44.818 172.894,44.965 174.633,45.259C176.372,45.552 177.823,46.185 178.987,47.156C180.15,48.127 180.731,49.561 180.731,51.459C180.731,54.937 179.207,57.286 176.158,58.505C173.109,59.725 169.687,60.335 165.892,60.335C162.166,60.335 158.676,59.708 155.424,58.455C152.171,57.201 150.545,54.813 150.545,51.289L157.829,51.221C157.829,52.464 158.309,53.39 159.269,54C160.229,54.609 161.279,54.988 162.42,55.134C163.56,55.281 164.797,55.355 166.13,55.355C168.162,55.355 169.913,55.061 171.381,54.474C172.849,53.887 173.594,52.938 173.617,51.628L173.617,51.594C173.617,50.623 172.888,49.996 171.432,49.714C169.975,49.432 168.219,49.29 166.163,49.29L164.063,49.29C161.353,49.29 159.06,49.149 157.186,48.867C155.311,48.585 153.736,47.93 152.459,46.902C151.183,45.874 150.545,44.321 150.545,42.244C150.545,36.575 155.661,33.74 165.892,33.74C169.529,33.74 172.911,34.361 176.039,35.603C179.167,36.846 180.731,39.24 180.731,42.786L173.515,42.786C173.515,41.521 172.781,40.561 171.313,39.906C169.845,39.251 168.061,38.878 165.96,38.788C163.679,38.788 161.742,39.059 160.15,39.601C158.558,40.143 157.762,40.99 157.762,42.142C157.762,43.949 160.381,44.852 165.621,44.852L168.467,44.818Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.6)">
+            <path d="M206.716,49.358L190.319,49.358L190.319,54.372L209.562,54.237L209.562,59.589L183.306,59.589L183.306,34.519L209.562,34.519L209.596,39.838L190.319,39.838L190.319,44.107L206.716,44.107L206.716,49.358Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.6)">
+            <path d="M244.898,59.589L237.682,59.589L235.073,54.779L220.065,54.779L217.456,59.589L210.24,59.589L223.859,34.519L231.312,34.519L244.898,59.589ZM227.586,40.922L222.843,49.629L232.295,49.629L227.586,40.922Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.35)">
+            <path d="M266.885,59.623L259.94,51.526L252.859,51.526L252.859,59.623L246.084,59.623L246.084,34.553L264.412,34.553C266.513,34.553 268.37,34.903 269.985,35.603C271.6,36.303 272.854,37.28 273.746,38.534C274.638,39.787 275.084,41.238 275.084,42.887L275.084,43.023C275.084,45.168 274.457,46.941 273.204,48.342C271.95,49.742 270.217,50.679 268.003,51.154L275.287,59.623L266.885,59.623ZM268.274,43.091C268.274,42.006 268.06,41.216 267.631,40.719C267.201,40.222 266.648,39.917 265.971,39.804C265.293,39.691 264.333,39.635 263.091,39.635C262.549,39.635 262.086,39.646 261.702,39.669C259.85,39.714 256.902,39.737 252.859,39.737L252.859,46.343L263.091,46.343C264.333,46.343 265.293,46.292 265.971,46.19C266.648,46.089 267.201,45.801 267.631,45.327C268.06,44.852 268.274,44.107 268.274,43.091Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.73)">
+            <path d="M277.083,47.054C277.083,44.547 277.8,42.289 279.234,40.278C280.668,38.268 282.622,36.693 285.095,35.552C287.568,34.412 290.318,33.841 293.345,33.841C295.965,33.841 298.353,34.265 300.51,35.112C302.667,35.959 304.463,37.167 305.897,38.737C307.331,40.307 308.33,42.153 308.895,44.276L301.577,44.31C301.193,43.271 300.55,42.379 299.646,41.634C298.743,40.888 297.726,40.324 296.597,39.94C295.468,39.556 294.395,39.364 293.379,39.364C291.91,39.364 290.482,39.669 289.093,40.278C287.704,40.888 286.569,41.775 285.688,42.938C284.807,44.101 284.367,45.473 284.367,47.054C284.367,48.658 284.785,50.03 285.62,51.171C286.456,52.311 287.563,53.181 288.94,53.779C290.318,54.378 291.798,54.677 293.379,54.677C295.05,54.677 296.637,54.259 298.139,53.424C299.64,52.588 300.764,51.402 301.509,49.866L308.895,49.866C308.285,52.012 307.258,53.858 305.812,55.405C304.367,56.952 302.582,58.144 300.459,58.98C298.336,59.815 295.965,60.233 293.345,60.233C290.341,60.233 287.597,59.657 285.112,58.505C282.628,57.353 280.668,55.772 279.234,53.762C277.8,51.752 277.083,49.516 277.083,47.054Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(3.76298,0,-1.11022e-15,3.76298,2639.42,5349.6)">
+            <path d="M318.483,43.632L333.389,43.632L333.389,34.519L340.436,34.519L340.436,59.589L333.389,59.589L333.389,49.358L318.483,49.358L318.483,59.589L311.47,59.589L311.47,34.519L318.483,34.519L318.483,43.632Z" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+    </g>
+</svg>
+      <p class="hero-lede">
+        Applied electrochemistry for managed living systems. We design, deploy, and
+        maintain field instrumentation for continuous monitoring, measurement, and
+        targeted electrocultural intervention, applied <strong>where nature needs a guiding hand.</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="status-strip" aria-label="Operational status">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span class="status-label">Field status</span>
+    <span id="status-line">All monitored sites within accepted range.</span>
+  </div>
+
+  <section id="activities">
+    <div class="section-head">
+      <h2>Fields of Activity</h2>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>Yield Enhancement</h3>
+        <p>Targeted formulations that encourage output beyond baseline expectation. Outcomes are consistent and, in most documented cases, reversible.</p>
+        <span class="ref">Series PHYR-12</span>
+      </div>
+      <div class="cell">
+        <h3>Soil Amendment</h3>
+        <p>Comprehensive reintegration of organic and inorganic inputs into productive substrate. Nothing is wasted.</p>
+        <span class="ref">Series KLOX-3</span>
+      </div>
+      <div class="cell">
+        <h3>Pest Suppression</h3>
+        <p>Population management for organisms whose presence has been determined to be incompatible with site objectives.</p>
+        <span class="ref">Series VRN-9</span>
+      </div>
+      <div class="cell">
+        <h3>Growth Regulation</h3>
+        <p>Where growth must be guided, delayed, or concluded. Application requires a completed site assessment.</p>
+        <span class="ref">Series HXBL-44R · <span class="restricted">Restricted</span></span>
+      </div>
+      <div class="cell">
+        <h3>Field Instrumentation</h3>
+        <p>Sensing and stimulation equipment for installed sites. Units report continuously and do not require attention. Readings are retained. Most are released.</p>
+        <span class="ref">Series EM-2 · Deployed</span>
+      </div>
+      <div class="cell">
+        <h3>Special Programmes</h3>
+        <p>Additional capabilities are available to qualified partners by referral. We do not advertise these and would ask that you do not either.</p>
+        <span class="ref">By arrangement</span>
+      </div>
+    </div>
+    <p class="grid-note">Supplied to qualified institutional partners only · No public or civilian sales</p>
+  </section>
+
+  <section id="notices">
+    <div class="section-head">
+      <h2>Notices</h2>
+    </div>
+    <div class="notice">
+      <time datetime="2026-05">May 2026</time>
+      <p><strong>Site 4 monitoring concluded.</strong> No further action. Residents with remaining questions are referred to the answers previously provided.</p>
+    </div>
+    <div class="notice">
+      <time datetime="2026-03">March 2026</time>
+      <p><strong>Lot 77-C declared contained.</strong> The lot has been incorporated into the Soil Amendment programme. Nothing is wasted.</p>
+    </div>
+    <div class="notice">
+      <time datetime="2026-01">January 2026</time>
+      <p><strong>Annual disclosure published.</strong> The 2025 disclosure is available on request. Some findings remain under review and are therefore not findings.</p>
+    </div>
+    <div class="notice">
+      <time datetime="2025-11">November 2025</time>
+      <p><strong>Reminder to former personnel.</strong> Obligations entered into during employment continue after employment. This includes obligations you may not recall entering into.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-block">
+      <div>
+        <h4>General Inquiries</h4>
+        <p><a href="mailto:contact@advancedagrochemresearch.com">contact@advancedagrochemresearch.com</a></p>
+        <p>All inquiries are acknowledged.</p>
+      </div>
+      <div>
+        <h4>Press</h4>
+        <p>No comment.</p>
+      </div>
+      <div>
+        <h4>Site Visits</h4>
+        <p>Not possible at this time. This is for your benefit.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-brand">Advanced <span class="g">Agrochem</span> Research</p>
+    <p class="footer-tag">Applied electrochemistry, instrumentation, and field monitoring for sustainable outcomes in managed agricultural and non-agricultural environments.</p>
+    <p class="footer-legal">
+      © 1977–2026 Advanced Agrochem Research. All compound designations, technical reports, and field
+      outcome data are proprietary. Reproduction without written authorisation is not advised.
+      Nothing on this website constitutes a regulatory representation.
+      Results may vary. Some results are not disclosed.
+    </p>
+    <p class="footer-reg">
+      Reg. No. AAR-DK-19770303 · ISO 9001:2015 (under review)<br>
+      Registered: Copenhagen, Denmark · VAT: DK••••••••<br>
+      Authorised for distribution in 31 territories
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var lines = [
+      "All monitored sites within accepted range.",
+      "Lot 77-C: contained.",
+      "Site 4: no further action.",
+      "Perimeter readings nominal.",
+      "Reading withheld pending review.",
+      "All monitored sites within accepted range."
+    ];
+    var el = document.getElementById("status-line");
+    var i = 0;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !el) return;
+    setInterval(function () {
+      i = (i + 1) % lines.length;
+      el.style.opacity = "0";
+      setTimeout(function () {
+        el.textContent = lines[i];
+        el.style.transition = "opacity 0.6s ease";
+        el.style.opacity = "1";
+      }, 600);
+    }, 7000);
+  })();
+</script>
+
+</body>
+</html>
